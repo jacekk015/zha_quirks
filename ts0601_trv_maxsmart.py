@@ -228,13 +228,55 @@ class MaxsmartManufCluster(TuyaManufClusterAttributes):
             MAXSMART_AWAY_DATA_ATTR: ("away_data", t.data64, True),
             MAXSMART_BOOST_COUNTDOWN: ("boost_countdown", t.uint32_t, True),
             MAXSMART_BOOST_ATTR: ("boost_enabled", t.uint8_t, True),
-            MAXSMART_SCHEDULE_MONDAY: ("schedule_monday", data144, True),
-            MAXSMART_SCHEDULE_TUESDAY: ("schedule_tuesday", data144, True),
-            MAXSMART_SCHEDULE_WEDNESDAY: ("schedule_wednsday", data144, True),
-            MAXSMART_SCHEDULE_THURSDAY: ("schedule_thursday", data144, True),
-            MAXSMART_SCHEDULE_FRIDAY: ("schedule_friday", data144, True),
-            MAXSMART_SCHEDULE_SATURDAY: ("schedule_saturday", data144, True),
-            MAXSMART_SCHEDULE_SUNDAY: ("schedule_sunday", data144, True),
+            MAXSMART_SCHEDULE_MONDAY: foundation.ZCLAttributeDef(
+                id=MAXSMART_SCHEDULE_MONDAY,
+                name="schedule_monday",
+                type=data144,
+                zcl_type=foundation.DataTypeId.octstr,
+                is_manufacturer_specific=True,
+            ),
+            MAXSMART_SCHEDULE_TUESDAY: foundation.ZCLAttributeDef(
+                id=MAXSMART_SCHEDULE_TUESDAY,
+                name="schedule_tuesday",
+                type=data144,
+                zcl_type=foundation.DataTypeId.octstr,
+                is_manufacturer_specific=True,
+            ),
+            MAXSMART_SCHEDULE_WEDNESDAY: foundation.ZCLAttributeDef(
+                id=MAXSMART_SCHEDULE_WEDNESDAY,
+                name="schedule_wednsday",
+                type=data144,
+                zcl_type=foundation.DataTypeId.octstr,
+                is_manufacturer_specific=True,
+            ),
+            MAXSMART_SCHEDULE_THURSDAY: foundation.ZCLAttributeDef(
+                id=MAXSMART_SCHEDULE_THURSDAY,
+                name="schedule_thursday",
+                type=data144,
+                zcl_type=foundation.DataTypeId.octstr,
+                is_manufacturer_specific=True,
+            ),
+            MAXSMART_SCHEDULE_FRIDAY: foundation.ZCLAttributeDef(
+                id=MAXSMART_SCHEDULE_FRIDAY,
+                name="schedule_friday",
+                type=data144,
+                zcl_type=foundation.DataTypeId.octstr,
+                is_manufacturer_specific=True,
+            ),
+            MAXSMART_SCHEDULE_SATURDAY: foundation.ZCLAttributeDef(
+                id=MAXSMART_SCHEDULE_SATURDAY,
+                name="schedule_saturday",
+                type=data144,
+                zcl_type=foundation.DataTypeId.octstr,
+                is_manufacturer_specific=True,
+            ),
+            MAXSMART_SCHEDULE_SUNDAY: foundation.ZCLAttributeDef(
+                id=MAXSMART_SCHEDULE_SUNDAY,
+                name="schedule_sunday",
+                type=data144,
+                zcl_type=foundation.DataTypeId.octstr,
+                is_manufacturer_specific=True,
+            ),
         }
     )
 
@@ -259,7 +301,7 @@ class MaxsmartManufCluster(TuyaManufClusterAttributes):
         MAXSMART_ECO_TEMP_ATTR: ("eco_heating_setpoint", lambda value: value / 2),
         MAXSMART_TEMP_CALIBRATION_ATTR: (
             "local_temperature_calibration",
-            lambda value: value * 10,
+            None,  # both sides use 0.1 K
         ),
         MAXSMART_WINDOW_DETECT_TEMP_ATTR: (
             "window_detection_temp",
@@ -578,7 +620,7 @@ class MaxsmartThermostat(TuyaThermostatCluster):
         ),
         "local_temperature_calibration": (
             MAXSMART_TEMP_CALIBRATION_ATTR,
-            lambda value: round(value / 10),
+            None,  # both sides use 0.1 K
         ),
         "window_detection_temp": (
             MAXSMART_WINDOW_DETECT_TEMP_ATTR,
